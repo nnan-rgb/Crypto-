@@ -5,14 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عالم العملات الرقمية | مرحباً بك</title>
 
-    <!-- 1) إعلان OkiksDelivery القديم (تم الإبقاء عليه) -->
-    <script async src="https://cdn.okiksdelivery.com/assets/js/axm.min.js"
-            data-wid="b5601a96-db25-4bff-9e0a-c840f64646d9" data-format="inpage"></script>
-
-    <!-- 2) مكتبة Fluid Player لمشغل الفيديو المتوافق مع VAST -->
-    <link rel="stylesheet" href="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.css">
-    <script src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
-
     <style>
         * {
             margin: 0;
@@ -158,21 +150,18 @@
             font-weight: bold;
         }
 
-        /* تنسيق مشغل الفيديو */
-        .video-ad-container {
+        /* حاوية الإعلان */
+        .ad-container {
             margin: 2rem auto 1.5rem;
             max-width: 640px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 1.5rem;
-            overflow: hidden;
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8), 0 0 0 1px rgba(247,147,26,0.25);
-            background: #000;
-        }
-
-        .video-ad-container video {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 1.5rem;
+            border: 1px solid rgba(247, 147, 26, 0.15);
+            padding: 0.5rem;
         }
 
         @media (max-width: 600px) {
@@ -212,10 +201,6 @@
                 padding: 0.3rem 1rem;
                 font-size: 0.85rem;
             }
-
-            .video-ad-container {
-                border-radius: 1rem;
-            }
         }
     </style>
 </head>
@@ -230,12 +215,9 @@
             من البيتكوين إلى الإيثريوم، من التداول إلى التعدين، ومن المحافظ إلى العقود الذكية — كل ما تحتاجه لتصبح خبيراً في العملات الرقمية بين يديك.
         </p>
 
-        <!-- مشغل فيديو متوافق مع VAST لإعلان OctoClick -->
-        <div class="video-ad-container">
-            <video id="adVideoPlayer" controls playsinline>
-                <!-- فيديو افتراضي قصير (يمكنك تغييره) -->
-                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-            </video>
+        <!-- مكان ظهور الإعلان (كود المنطقة Zone) -->
+        <div class="ad-container">
+            <div id="i1fd87-096834-13236" class="i1fd87-096834"></div>
         </div>
 
         <!-- الزر الذي ينقل إلى article1.html في نفس المجلد -->
@@ -249,36 +231,16 @@
         </div>
     </div>
 
-    <!-- تشغيل مشغل Fluid Player مع إعلان VAST -->
+    <!-- كود التهيئة (Initialization) قبل إغلاق body -->
     <script>
-        // تهيئة Fluid Player على عنصر الفيديو
-        fluidPlayer('adVideoPlayer', {
-            // رابط علامة VAST الخاصة بـ OctoClick (من الصورة)
-            vastOptions: {
-                adList: [
-                    {
-                        roll: 'preRoll',
-                        vastTag: 'https://Octo25.me/ocean/creatives?zoneId=13235'
-                    }
-                ],
-                adText: 'إعلان',
-                adTitle: 'إعلان قصير',
-                skipButtonCaption: 'تخطي الإعلان',
-                skipButtonClickCaption: 'تخطي الإعلان',
-                adCTAText: 'تعرف على المزيد',
-                adCTATextPosition: 'bottom right',
-                adTimeout: 15000,
-                vastTimeout: 5000
-            },
-            // إعدادات عامة
-            layoutControls: {
-                autoPlay: false,
-                allowTheatre: false,
-                playButtonShowing: true,
-                playPauseAnimation: true,
-                fillToContainer: true
-            }
-        });
+      (function(o, c, t, l, i) {
+        for (i = 0; i < o.scripts.length; i++) { if (o.scripts[i].src === c) { return; } }
+        l = o.createElement("script");
+        l.src = c + "?" + Date.now();
+        l.setAttribute("async", "");
+        l.setAttribute("data-id", t);
+        o.body.appendChild(l);
+      })(document, "https://Octo25.me/lib.js", "i1fd87-096834");
     </script>
 </body>
 </html>
